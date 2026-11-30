@@ -87,7 +87,7 @@ export async function handleContactEnquiry(req: Request, res: Response): Promise
     ['Job Title', jobTitle, 40],
     ['Company', company, 40],
     ['Application', application, 40],
-    ['Scope', scope, 200],
+    ['Scope', scope, 1500],
     ['Message', message, 2000],
   ];
   const tooLong = lengthLimits.find(([, value, max]) => value.length > max);
