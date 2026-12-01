@@ -1,26 +1,15 @@
-/* About page: leadership profiles and their one-time scroll entrance (LeaderProfile + useInView).
-   The entrance: the portrait is unmasked upward, the text follows, then a rule is drawn before the name,
-   like a signature (the page's promise: "a quality firm that signs its work").
-   Hidden states apply only to data-reveal="pending", so content is visible whenever JS or the observer
-   is missing; site.css turns transitions off for prefers-reduced-motion. */
+/* About page: the founder's message (LeaderProfile), the "Our people" team cards (TeamSection), and their
+   one-time scroll entrance (useInView). Both share one motion language: the portrait is unmasked upward and a
+   short ink rule is drawn, like a signature (the page's promise: "a quality firm that signs its work").
+   Hidden states apply only to data-reveal="pending", so content is visible whenever JS or the observer is
+   missing; site.css turns transitions off for prefers-reduced-motion. Lean tokens only. */
 
-.leaders {
-  display: grid;
-  gap: clamp(72px, 10vw, 128px);
-}
-/* Single column: keep portraits a readable size so the message isn't pushed far below. */
+/* ---------- founder ---------- */
+/* Single column: keep the portrait a readable size so the message isn't pushed far below. */
 @media (max-width: 899px) {
   .leader-photo {
     width: 100%;
     max-width: 300px;
-  }
-}
-@media (min-width: 900px) {
-  .leader--flip {
-    grid-template-columns: minmax(0, 1fr) 280px;
-  }
-  .leader--flip .leader-photo {
-    order: 2;
   }
 }
 
@@ -41,21 +30,159 @@
   transform-origin: left center;
 }
 
+/* ---------- team ---------- */
+.team-head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+@media (min-width: 900px) {
+  .team-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: end;
+  }
+}
+
+.team-grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+/* Closed cards share a height (links aligned); once one is opened the others keep their own height. */
+.team-grid:has(.team-details[open]) {
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.team-photo {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background: var(--sunk);
+  clip-path: inset(0);
+}
+.team-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.team-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 24px);
+}
+.team-discipline {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font: 600 14px/1.4 var(--f-body);
+}
+.team-role {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.team-rule {
+  width: 48px;
+  height: 1.5px;
+  margin: 18px 0;
+  background: var(--ink);
+  transform-origin: left center;
+}
+.team-statement {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.team-intro {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* "Read full perspective": kept on one line across a row of cards */
+.team-details {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.team-details summary {
+  display: flex;
+  border-top: 1px solid var(--line2);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--accent);
+  font: 600 15px/1.3 var(--f-head);
+  list-style: none;
+  cursor: pointer;
+}
+.team-details summary::-webkit-details-marker {
+  display: none;
+}
+.team-details summary:hover {
+  color: var(--accent-h);
+}
+.team-details summary svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.team-details[open] summary svg {
+  transform: rotate(180deg);
+}
+.team-perspective {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+.team-perspective p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
 /* ---------- entrance ---------- */
 .leader-photo {
   clip-path: inset(0);
 }
-[data-reveal='pending'] .leader-photo {
+[data-reveal='pending'] .leader-photo,
+[data-reveal='pending'] .team-photo {
   clip-path: inset(100% 0 0 0);
 }
-[data-reveal='pending'] .leader-photo img {
+[data-reveal='pending'] .leader-photo img,
+[data-reveal='pending'] .team-photo img {
   transform: scale(1.08);
 }
-[data-reveal='pending'] .leader-step {
+[data-reveal='pending'] .leader-step,
+[data-reveal='pending'] .team-content {
   opacity: 0;
   transform: translateY(14px);
 }
-[data-reveal='pending'] .leader-sig::before {
+[data-reveal='pending'] .leader-sig::before,
+[data-reveal='pending'] .team-rule {
   transform: scaleX(0);
 }
 [data-reveal='pending'] .leader-sig p {
@@ -65,7 +192,8 @@
 [data-reveal='shown'] .leader-photo {
   transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-[data-reveal='shown'] .leader-photo img {
+[data-reveal='shown'] .leader-photo img,
+[data-reveal='shown'] .team-photo img {
   transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 /* Text follows the portrait; the stagger is capped so long messages don't keep the reader waiting. */
@@ -82,4 +210,23 @@
 [data-reveal='shown'] .leader-sig p {
   transition: opacity 0.4s ease-out;
   transition-delay: calc(500ms + min(var(--i), 5) * 70ms);
+}
+
+/* Team cards arrive left to right: portrait, then text, then the rule is signed. */
+[data-reveal='shown'] .team-photo {
+  transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 110ms);
+}
+[data-reveal='shown'] .team-photo img {
+  transition-delay: calc(var(--i) * 110ms);
+}
+[data-reveal='shown'] .team-content {
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(180ms + var(--i) * 110ms);
+}
+[data-reveal='shown'] .team-rule {
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(420ms + var(--i) * 110ms);
 }
