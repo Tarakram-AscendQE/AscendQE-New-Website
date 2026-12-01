@@ -2,7 +2,8 @@
 // /uploads/blogs, and the React build for everything else.
 import express from 'express';
 import { config, isEmailConfigured } from './config/index.js';
-import { connectDatabase } from './config/database.js';
+import { connectDatabase, pool } from './config/database.js';
+import { mountBlogImageRoutes } from './controllers/imageController.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiRouter } from './routes/apiRoutes.js';
 import { siteRouter } from './routes/siteRoutes.js';
@@ -30,18 +31,8 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ success: false, message: 'Not Found', timestamp: Date.now() });
 });
 
-// Article images stored on local disk (when R2/S3 is not configured). Missing images are a plain 404.
-// Browsers revalidate every time (ETag → 304 when unchanged), so a cover replaced under the same file name
-// shows up at once instead of after a 30-day cache.
-app.use(
-  config.uploads.baseUrl,
-  express.static(config.uploads.dir, {
-    index: false,
-    redirect: false,
-    fallthrough: false,
-    setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache'),
-  })
-);
+// Article images (/uploads/blogs/<name>): from the database, then local disk. Before the site catch-all.
+mountBlogImageRoutes(app, () => pool);
 
 app.use(siteRouter);
 app.use(errorHandler);

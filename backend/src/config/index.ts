@@ -61,13 +61,13 @@ export const config = {
     jwtSecret: resolveJwtSecret(),
     jwtExpiresIn: getEnvValue('JWT_EXPIRES_IN', '7d'),
   },
-  /** Local disk storage for article images (used when object storage is not configured). */
+  /** Article image URLs, and the disk folder used without a database (and imported into it on start). */
   uploads: {
     dir: path.resolve(BACKEND_ROOT, getEnvValue('UPLOAD_DIR', 'public/uploads/blogs')),
     baseUrl: '/uploads/blogs',
   },
   // S3-compatible storage for article images (Cloudflare R2 now, AWS S3 later: only these values change).
-  // When unset, uploads go to local disk, which is wiped on every GoDaddy deploy.
+  // When unset, uploads go to the database (table blog_images), or to local disk without a database.
   storage: {
     endpoint: getEnvValue('STORAGE_ENDPOINT'),
     region: getEnvValue('STORAGE_REGION', 'auto'),
