@@ -42,10 +42,11 @@ export const config = {
   siteOrigin: 'https://ascendqe.com',
   /** The React build served by this server (frontend/dist, next to the backend folder). */
   frontendDistDir: path.resolve(BACKEND_ROOT, '../frontend/dist'),
+  // SES_* names come first: the hosting platform can strip or override AWS_* variables (its own AWS names).
   email: {
-    awsRegion: getEnvValue('AWS_REGION', 'ap-south-1'),
-    awsAccessKeyId: getEnvValue('AWS_ACCESS_KEY_ID'),
-    awsSecretAccessKey: getEnvValue('AWS_SECRET_ACCESS_KEY'),
+    awsRegion: getEnvValue('SES_REGION') || getEnvValue('AWS_REGION', 'ap-south-1'),
+    awsAccessKeyId: getEnvValue('SES_ACCESS_KEY_ID') || getEnvValue('AWS_ACCESS_KEY_ID'),
+    awsSecretAccessKey: getEnvValue('SES_SECRET_ACCESS_KEY') || getEnvValue('AWS_SECRET_ACCESS_KEY'),
     senderMail: getEnvValue('SENDER_MAIL', 'hello@ascendqe.com'),
     recipientMail: getEnvValue('RECIPIENT_MAIL', 'hello@ascendqe.com'),
   },
