@@ -1,4 +1,5 @@
 import { LeaderProfile } from '@/features/about/LeaderProfile';
+import { LocationSection } from '@/features/about/LocationSection';
 import { TeamSection } from '@/features/about/TeamSection';
 import { FOUNDER } from '@/features/about/leadership-data';
 import { Link } from 'react-router-dom';
@@ -26,6 +27,7 @@ export function AboutContent() {
         </div>
       </section>
       <TeamSection />
+      <LocationSection />
       <section className="band">
         <div className="wrap">
           <div className="head">

@@ -52,13 +52,16 @@ export const TEAM: TeamMemberData[] = [
     name: 'Ravichand Kavuri',
     discipline: 'From our product innovation team',
     role: 'Director – Product Innovation, AscendQE',
-    statement: 'Turning emerging technology into meaningful product innovation.',
+    statement: 'Transforming emerging technology into enterprise-grade product innovation.',
     intro:
-      'With 25 years of experience, I believe innovation matters when it solves real problems, earns user trust and delivers measurable business value.',
+      'With over 25 years in enterprise application development, program leadership and global delivery, I believe innovation matters when it solves real problems, earns user trust and delivers measurable value.',
     perspective: [
-      'As Director – Product Innovation, my focus is on connecting customer needs, emerging technologies and product strategy to shape solutions that are practical, scalable and built for long-term relevance.',
-      'In an era of AI-assisted development and rapidly changing expectations, I believe successful product innovation requires continuous discovery, thoughtful experimentation, strong engineering collaboration and responsible adoption of AI.',
-      'My goal is to help turn promising ideas into dependable products that improve how people work and create lasting value for the organizations they serve.',
+      'As Director – Product Innovation, I bring together customer needs, emerging technologies and product strategy to shape solutions that are practical, scalable and built to last.',
+      'Across 25 years, I have led complex programs from start to finish. That work has spanned solution design and database architecture through implementation and client delivery. ',
+      'I have managed onsite and offshore teams, and I have owned planning, scope, risk management and stakeholder communication. ',
+      'I combine Agile methodologies with strong delivery governance to keep projects on schedule, within budget and aligned with business priorities.',
+      'In an era of AI-assisted development, I believe lasting innovation depends on continuous discovery, disciplined experimentation and the responsible adoption of AI.',
+      'My goal is to turn promising ideas into dependable products that create lasting value for the organizations they serve.',
     ],
   },
   {
@@ -67,12 +70,14 @@ export const TEAM: TeamMemberData[] = [
     name: 'Naga Swaroop Kothuri',
     discipline: 'From our leadership team',
     role: 'CPO & Director – Product Delivery & Office Operations, AscendQE',
-    statement: 'Turning Vision Into Excellence Through Leadership & Delivery.',
+    statement: 'Driving vision to excellence through disciplined leadership and delivery.',
     intro:
-      'I believe successful organizations are built on strong leadership, effective execution, and well-coordinated operations.',
+      'Shaped by years of leading Quality Assurance and delivery functions, I believe successful enterprises are built on strong leadership, flawless execution and seamless operations.',
     perspective: [
-      'As CPO & Director at AscendQE, I focus on driving product delivery, strengthening operational efficiency, and ensuring teams work together towards shared business goals.',
-      'My goal is to align product vision with execution, build efficient processes, and support sustainable organizational growth.',
+      'As CPO & Director at AscendQE, I lead product delivery, strengthen operational efficiency and align teams around shared business objectives.',
+      'Quality leadership: As a QA Manager and QA Lead across diverse organizations, I have built high-performing testing teams and made quality a non-negotiable standard.',
+      'Delivery excellence: As a Delivery Manager, I have consistently delivered testing projects on schedule, with an unwavering commitment to on-time delivery backed by disciplined planning and proactive risk management.',
+      'My goal is to align product vision with execution, institutionalize efficient processes and enable sustainable organizational growth.',
     ],
   },
   {
@@ -81,12 +86,15 @@ export const TEAM: TeamMemberData[] = [
     name: 'Manoj Adapa',
     discipline: 'From our AI solutions team',
     role: 'AI Solutions Architect | AI Product Development',
-    statement: 'Turning AI Innovation Into Intelligent Solutions.',
+    statement: 'Turning AI innovation into intelligent enterprise solutions.',
     intro:
-      'I believe the true potential of AI lies in transforming innovative ideas into practical solutions that create meaningful business impact.',
+      'With 15 years in Quality Engineering, I architect AI solutions across diverse applications, using AI to make testing smarter and QE to make AI trustworthy.',
     perspective: [
-      'With a focus on AI architecture and product development, I work on designing intelligent solutions that address real-world challenges and drive technology innovation.',
-      'At AscendQE, I contribute to building AI-powered products and solutions that enhance software quality, accelerate innovation, and shape the future of Quality Engineering.',
+      'As an AI Solutions Architect, I design intelligent systems that solve real-world business challenges across domains.',
+      'AI expertise: I build agentic AI applications, from autonomous agents to multi-agent systems, along with RAG pipelines that ground LLMs in enterprise knowledge. I use Neo4j knowledge graphs and vector databases for context-aware reasoning and retrieval.',
+      'AI in QE: AI-driven test design, intelligent automation and agent-assisted quality workflows.',
+      'QE in AI: Testing, evaluating and validating models and agents for accuracy, reliability and responsible behavior.',
+      'At AscendQE, I help shape AI-powered products that are innovative, dependable and ready for the enterprise.',
     ],
   },
   {
@@ -95,13 +103,14 @@ export const TEAM: TeamMemberData[] = [
     name: 'Mahendra Varma',
     discipline: 'From our growth & GTM team',
     role: 'Business Development & Growth Lead, AscendQE',
-    statement: 'Turning Technology Innovation Into Business Growth.',
+    statement: 'Translating technology value into business growth.',
     intro:
-      'In today’s evolving technology landscape, growth comes from connecting innovation with real business needs.',
+      'With a decade of expertise in digital marketing and enterprise business development, I believe sustainable growth comes from aligning innovation with what the market actually needs.',
     perspective: [
-      'With experience in digital marketing, growth strategy, and enterprise technology, I focus on building market presence, creating strategic partnerships, and driving business opportunities.',
-      'At AscendQE, I work towards connecting AI-powered Quality Engineering solutions with enterprise needs through strategic GTM initiatives, business development, and meaningful partnerships.',
-      'I believe the future of Quality Engineering lies in combining human expertise with AI-driven intelligence.',
+      'As Business Development & Growth Lead, I build market presence, cultivate strategic alliances and open new revenue avenues for enterprise technology solutions.',
+      'Digital marketing & strategy: I architect insight-driven marketing and go-to-market strategies that raise brand equity, generate qualified demand and drive scalable organizational growth.',
+      'Business development: I identify and pursue high-value opportunities, nurture enduring client and partner relationships, and convert market intelligence into measurable revenue impact.',
+      'At AscendQE, I position our AI-powered Quality Engineering solutions at the intersection of enterprise priorities and market opportunity, through targeted GTM initiatives and strategic partnerships. I believe the future of Quality Engineering lies in the convergence of human expertise and AI-driven intelligence.',
     ],
   },
 ];

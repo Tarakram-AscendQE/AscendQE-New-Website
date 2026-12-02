@@ -230,3 +230,78 @@
   transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   transition-delay: calc(420ms + var(--i) * 110ms);
 }
+
+/* ---------- our location ---------- */
+.office-details {
+  display: grid;
+  gap: 24px;
+  margin: clamp(28px, 4vw, 40px) 0 0;
+}
+.office-details dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font: 600 17px var(--f-head);
+}
+.office-details dt svg {
+  width: 20px;
+  height: 20px;
+}
+.office-details dd {
+  margin: 8px 0 0 28px;
+  font-size: 17px;
+}
+.office-details address {
+  display: grid;
+  color: var(--muted);
+  font-style: normal;
+  line-height: 1.6;
+}
+.office-details a {
+  font-weight: 600;
+}
+/* The address links to Google Maps: keeps the address look, underlined so it reads as a link. */
+.office-details .office-map {
+  display: grid;
+  color: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+.office-details .office-map:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.location-grid {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .location-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+.location-photo {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sunk);
+}
+.location-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The square photo is cropped from the bottom so the whole building stays in view. */
+  object-position: center top;
+}
