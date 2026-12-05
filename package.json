@@ -9,6 +9,8 @@
     "prebuild": "npm ci --include=dev --prefix frontend && npm ci --include=dev --prefix backend",
     "build": "npm run build --prefix frontend && npm run build --prefix backend",
     "start": "npm run start --prefix backend",
+    "test": "npm run test --prefix backend",
+    "images:import": "npm run images:import --prefix backend --",
     "lint": "npm run lint --prefix frontend && npm run lint --prefix backend",
     "format:check": "npm run format:check --prefix frontend && npm run format:check --prefix backend"
   },

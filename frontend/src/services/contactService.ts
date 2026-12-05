@@ -1,19 +1,12 @@
-// Client for the backend email API (backend/, POST /api/send-mail). Used by the Contact page and the
-// Start page form; the backend emails the enquiry to hello@ascendqe.com.
+// Client for the backend email API (backend/, POST /api/send-mail).
 import { jsonBody, requestJson } from '@/services/http';
 
-/** Fields the backend accepts. Send either `name` (one field) or `firstName` + `lastName`. */
 export interface ContactEnquiry {
-  name?: string;
-  firstName?: string;
-  lastName?: string;
+  name: string;
   email: string;
   company: string;
-  jobTitle?: string;
-  application?: string;
-  interest?: string;
-  scope?: string;
-  message?: string;
+  interest: string;
+  message: string;
 }
 
 export interface ApiResult {

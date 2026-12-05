@@ -8,8 +8,10 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+    "test": "tsc -p tsconfig.test.json && tsx --test test/*.test.ts",
+    "images:import": "node dist/scripts/importImages.js",
     "lint": "eslint .",
-    "format:check": "prettier --check \"src/**/*.ts\""
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\""
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

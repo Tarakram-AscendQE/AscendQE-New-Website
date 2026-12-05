@@ -1,5 +1,7 @@
 import { LeaderProfile } from '@/features/about/LeaderProfile';
-import { LEADERS } from '@/features/about/leadership-data';
+import { LocationSection } from '@/features/about/LocationSection';
+import { TeamSection } from '@/features/about/TeamSection';
+import { FOUNDER } from '@/features/about/leadership-data';
 import { Link } from 'react-router-dom';
 
 export function AboutContent() {
@@ -21,13 +23,11 @@ export function AboutContent() {
       </section>
       <section className="band white">
         <div className="wrap">
-          <div className="leaders">
-            {LEADERS.map((person, index) => (
-              <LeaderProfile key={person.id} person={person} flip={index % 2 === 1} />
-            ))}
-          </div>
+          <LeaderProfile person={FOUNDER} />
         </div>
       </section>
+      <TeamSection />
+      <LocationSection />
       <section className="band">
         <div className="wrap">
           <div className="head">

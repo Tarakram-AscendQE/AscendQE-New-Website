@@ -1,5 +1,7 @@
-// MySQL connection pool for the Insights module, plus schema checks and first-run seeding.
+// MySQL connection pool for the Insights module, plus schema checks, first-run seeding and the import of image
+// files on disk into the database.
 import mysql, { type Pool, type RowDataPacket } from 'mysql2/promise';
+import { importImagesFromDir } from '../services/imageDbStore.js';
 import { config, isDatabaseConfigured } from './index.js';
 import { seedBlogs, seedUsers } from './seedData.js';
 
@@ -27,7 +29,8 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-async function ensureSchema(db: Pool): Promise<void> {
+/** Creates missing tables and columns. Never drops or rewrites data. */
+export async function ensureSchema(db: Pool): Promise<void> {
   await db.execute(`
     CREATE TABLE IF NOT EXISTS admin_users (
       user_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -53,6 +56,17 @@ async function ensureSchema(db: Pool): Promise<void> {
       published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       INDEX idx_author_id (author_id),
       INDEX idx_created_at (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+
+  // Article images (served at /uploads/blogs/<filename>); kept here because the server's disk is rebuilt on deploy.
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS blog_images (
+      image_id INT AUTO_INCREMENT PRIMARY KEY,
+      filename VARCHAR(255) NOT NULL UNIQUE,
+      content_type VARCHAR(50) NOT NULL,
+      size INT UNSIGNED NOT NULL,
+      data LONGBLOB NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
 
   // Tables created by older versions may miss columns; add them (never drop or rewrite data).
@@ -121,9 +135,25 @@ export async function connectDatabase(): Promise<boolean> {
     await ensureSchema(pool);
     await seedEmptyTables(pool);
     console.warn(`[Database] Connected to ${config.database.name}; schema verified.`);
-    return true;
   } catch (err) {
     console.error('[Database] Connection or schema check failed:', errorMessage(err));
     return false;
+  }
+  await importDiskImages(pool);
+  return true;
+}
+
+/** Copies image files on disk that are not yet in blog_images (safe on every start; files are left as they are). */
+async function importDiskImages(db: Pool): Promise<void> {
+  try {
+    const { imported, skipped, refused, failed } = await importImagesFromDir(db, config.uploads.dir);
+    console.warn(
+      `[Images] Disk → database: ${imported} imported, ${skipped} already stored` +
+        (refused.length ? `, ${refused.length} not images` : '') +
+        (failed.length ? `, ${failed.length} failed` : '') +
+        '.'
+    );
+  } catch (err) {
+    console.error('[Images] Import from disk failed:', errorMessage(err));
   }
 }

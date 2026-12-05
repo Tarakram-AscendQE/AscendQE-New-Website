@@ -5,6 +5,7 @@ import { pool } from '../config/database.js';
 import { currentUser } from '../middleware/authMiddleware.js';
 import type { BlogInput } from '../models/Blog.js';
 import * as blogs from '../services/blogService.js';
+import { articleImageFilenames, deleteUnusedImages } from '../services/imageDbStore.js';
 import { deleteLocalArticleImages } from '../services/storageService.js';
 import { sendJson, sendServerError } from './respond.js';
 
@@ -130,7 +131,7 @@ export async function updateBlog(req: Request, res: Response): Promise<void> {
   }
 }
 
-/** DELETE /api/blogs/:id (requireAuth). Also removes the article's locally stored images. */
+/** DELETE /api/blogs/:id (requireAuth). Also removes the article's images (database rows and disk files). */
 export async function deleteBlog(req: Request, res: Response): Promise<void> {
   const db = database(res);
   const id = db && blogId(req, res);
@@ -142,7 +143,19 @@ export async function deleteBlog(req: Request, res: Response): Promise<void> {
       return;
     }
     const deletedImages = await deleteLocalArticleImages(deleted.coverImageUrl, deleted.content);
-    sendJson(res, 200, true, `“${deleted.title}” deleted.`, { blog_id: id, deleted_images: deletedImages });
+    let deletedImageRows = 0;
+    try {
+      const filenames = articleImageFilenames(deleted.coverImageUrl, deleted.content);
+      deletedImageRows = await deleteUnusedImages(db, filenames);
+    } catch (err) {
+      // The article is already gone; a leftover image row is harmless.
+      console.error('[Blogs - delete] Could not remove image rows:', err instanceof Error ? err.message : err);
+    }
+    sendJson(res, 200, true, `“${deleted.title}” deleted.`, {
+      blog_id: id,
+      deleted_images: deletedImages,
+      deleted_image_rows: deletedImageRows,
+    });
   } catch (err) {
     sendServerError(res, 'Blogs - delete', err, 'Could not delete the article.');
   }

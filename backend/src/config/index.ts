@@ -42,10 +42,11 @@ export const config = {
   siteOrigin: 'https://ascendqe.com',
   /** The React build served by this server (frontend/dist, next to the backend folder). */
   frontendDistDir: path.resolve(BACKEND_ROOT, '../frontend/dist'),
+  // SES_* names come first: the hosting platform can strip or override AWS_* variables (its own AWS names).
   email: {
-    awsRegion: getEnvValue('AWS_REGION', 'ap-south-1'),
-    awsAccessKeyId: getEnvValue('AWS_ACCESS_KEY_ID'),
-    awsSecretAccessKey: getEnvValue('AWS_SECRET_ACCESS_KEY'),
+    awsRegion: getEnvValue('SES_REGION') || getEnvValue('AWS_REGION', 'ap-south-1'),
+    awsAccessKeyId: getEnvValue('SES_ACCESS_KEY_ID') || getEnvValue('AWS_ACCESS_KEY_ID'),
+    awsSecretAccessKey: getEnvValue('SES_SECRET_ACCESS_KEY') || getEnvValue('AWS_SECRET_ACCESS_KEY'),
     senderMail: getEnvValue('SENDER_MAIL', 'hello@ascendqe.com'),
     recipientMail: getEnvValue('RECIPIENT_MAIL', 'hello@ascendqe.com'),
   },
@@ -61,13 +62,13 @@ export const config = {
     jwtSecret: resolveJwtSecret(),
     jwtExpiresIn: getEnvValue('JWT_EXPIRES_IN', '7d'),
   },
-  /** Local disk storage for article images (used when object storage is not configured). */
+  /** Article image URLs, and the disk folder used without a database (and imported into it on start). */
   uploads: {
     dir: path.resolve(BACKEND_ROOT, getEnvValue('UPLOAD_DIR', 'public/uploads/blogs')),
     baseUrl: '/uploads/blogs',
   },
   // S3-compatible storage for article images (Cloudflare R2 now, AWS S3 later: only these values change).
-  // When unset, uploads go to local disk, which is wiped on every GoDaddy deploy.
+  // When unset, uploads go to the database (table blog_images), or to local disk without a database.
   storage: {
     endpoint: getEnvValue('STORAGE_ENDPOINT'),
     region: getEnvValue('STORAGE_REGION', 'auto'),

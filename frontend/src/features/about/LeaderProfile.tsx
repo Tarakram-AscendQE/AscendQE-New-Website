@@ -1,24 +1,23 @@
 import type { CSSProperties } from 'react';
 import type { LeaderProfileData } from '@/features/about/leadership-data';
 import { useInView } from '@/hooks/use-in-view';
-import { cn } from '@/lib/utils';
 
 /** Stagger index for the text column (read by about.css as --i). */
 const step = (index: number) => ({ '--i': index }) as CSSProperties;
 
 /**
- * One person on the About page: portrait, label, heading, message and signature.
+ * The founder's message on the About page: portrait, label, heading, message and signature.
  * On first scroll into view the portrait is unmasked, the text follows, and a rule is drawn before the
  * name, like a signature (see styles/about.css).
  */
-export function LeaderProfile({ person, flip = false }: { person: LeaderProfileData; flip?: boolean }) {
+export function LeaderProfile({ person }: { person: LeaderProfileData }) {
   const { ref, state } = useInView<HTMLElement>();
 
   return (
     <article
       ref={ref}
       id={person.id}
-      className={cn('founder leader', flip && 'leader--flip')}
+      className="founder leader"
       data-reveal={state}
       aria-labelledby={`${person.id}-heading`}
     >

@@ -1,12 +1,14 @@
-// Article image storage.
-// Uses S3-compatible object storage when STORAGE_* is configured (Cloudflare R2 today, AWS S3 later; switching
-// only changes env values). Without it, images go to local disk, which is fine for development but is wiped
-// on every GoDaddy deploy.
+// Article image storage, in order of preference:
+//   1. S3-compatible object storage when STORAGE_* is configured (Cloudflare R2 or AWS S3; only env values change);
+//   2. the MySQL database (table blog_images) when DB_* is configured, which survives GoDaddy redeploys;
+//   3. local disk otherwise (development without a database; wiped on every GoDaddy deploy).
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
+import { pool } from '../config/database.js';
 import { config } from '../config/index.js';
 import { buildSigV4Authorization, sha256Hex } from './awsSignature.js';
+import { articleImageFilenames, insertImage, type ImageDb } from './imageDbStore.js';
 
 export function isObjectStorageConfigured(): boolean {
   const { endpoint, bucket, accessKeyId, secretAccessKey, publicUrl } = config.storage;
@@ -61,12 +63,25 @@ function putObject(key: string, body: Buffer, contentType: string): Promise<void
   });
 }
 
-/** Stores an article image and returns the public URL to save in the database. */
-export async function saveBlogImage(buffer: Buffer, filename: string, contentType: string): Promise<string> {
+/**
+ * Stores an article image and returns the public URL to save in the article. With a database configured, a
+ * database error is thrown rather than falling back to disk (a disk copy would vanish on the next deploy).
+ */
+export async function saveBlogImage(
+  buffer: Buffer,
+  filename: string,
+  contentType: string,
+  db: ImageDb | null = pool
+): Promise<string> {
   if (isObjectStorageConfigured()) {
     const key = `blogs/${filename}`;
     await putObject(key, buffer, contentType);
     return `${config.storage.publicUrl.replace(/\/+$/, '')}/${key}`;
+  }
+
+  if (db) {
+    await insertImage(db, filename, contentType, buffer);
+    return `${config.uploads.baseUrl}/${filename}`;
   }
 
   await fs.promises.mkdir(config.uploads.dir, { recursive: true });
@@ -74,17 +89,10 @@ export async function saveBlogImage(buffer: Buffer, filename: string, contentTyp
   return `${config.uploads.baseUrl}/${filename}`;
 }
 
-const LOCAL_IMAGE_PATTERN = /\/uploads\/blogs\/([\w.-]+\.(?:png|jpe?g|webp|gif|svg))/gi;
-
-/** Deletes the locally stored images an article uses (cover + inline). Object-storage images are kept. */
+/** Deletes the images on local disk that an article uses (cover + inline). Object-storage images are kept. */
 export async function deleteLocalArticleImages(coverImageUrl: string | null, content: string): Promise<number> {
-  const filenames = new Set<string>();
-  for (const source of [coverImageUrl ?? '', content]) {
-    for (const match of source.matchAll(LOCAL_IMAGE_PATTERN)) filenames.add(path.basename(match[1]));
-  }
-
   let deleted = 0;
-  for (const filename of filenames) {
+  for (const filename of articleImageFilenames(coverImageUrl, content)) {
     try {
       await fs.promises.unlink(path.join(config.uploads.dir, filename));
       deleted++;

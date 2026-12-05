@@ -21,9 +21,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const COMPANY_CONTACT = {
   email: 'hello@ascendqe.com',
-  // As on the previous site: the dial link and the shown number differ. Confirm which one is correct.
-  phoneHref: 'tel:+919392576186',
+  phoneHref: 'tel:+917095970067',
+  /** The office on Google Maps. */
+  mapUrl: 'https://maps.app.goo.gl/mGt8scxaLDiWHsKB6',
   phoneLabel: '+91 70959 70067',
   address:
     'Manjeera Trinity Corporate, Ground Floor, Unit No. 03, KPHB PHASE-III, Kukatpally, Hyderabad, Telangana 500072',
 };
+
+/** The office address as shown line by line (About page "Our location"). */
+export const OFFICE_ADDRESS_LINES = [
+  'Manjeera Trinity Corporate',
+  'Ground floor unit no 03,',
+  'eSeva Ln, KPHB Phase 3, Kukatpally',
+  'Hyderabad, Telangana 500072',
+];

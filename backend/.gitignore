@@ -6,3 +6,20 @@ public/uploads/blogs/*
 !public/uploads/blogs/blog_1793165426787_f9lxu_AQ-blog-2.jpeg
 !public/uploads/blogs/blog_1793179310053_30ve0_Contracttestsversusend-to-endteststhefailureboundary.jpeg
 !public/uploads/blogs/blog_1793179629295_v6wo0_AscendQE_Contract_vs_E2E_Boundary_Table.png
+# Studio uploads rescued from the live server on 2026-12-01 (before images moved into the database).
+# On startup the server copies these into the blog_images table; they can be removed once that is confirmed live.
+!public/uploads/blogs/blog_1795916896062_f8r8b_the-gcc-that-proves-things.png
+!public/uploads/blogs/blog_1795916969839_lkpay_is-your-ai-worth-it.png
+!public/uploads/blogs/blog_1795916995390_pkbmp_ai-quality-after-launch.png
+!public/uploads/blogs/blog_1795917024728_2zown_who-signs-for-the-agent.png
+!public/uploads/blogs/blog_1795917049832_dnjx9_test-count-not-a-decision.png
+!public/uploads/blogs/blog_1795917087479_iuj50_ten-questions-procurement.png
+!public/uploads/blogs/blog_1795917120553_0ebgi_pyramid-upside-down.png
+!public/uploads/blogs/blog_1795917148572_rk88t_stop-buying-testers.png
+!public/uploads/blogs/blog_1795920416211_boz6g_ai-quality-engineer.png
+!public/uploads/blogs/blog_1795921655829_sell8_fig-verdict-page.png
+!public/uploads/blogs/blog_1795921656253_p7vd3_fig-decision-flow.png
+!public/uploads/blogs/blog_1795921656665_0kv16_anatomy-of-a-signed-decision.png
+!public/uploads/blogs/blog_1795921719929_pg7uv_fig-method-steps.png
+!public/uploads/blogs/blog_1795921720339_nvq9p_fig-proof-points.png
+!public/uploads/blogs/blog_1795921720733_95ape_method-in-plain-words.png
