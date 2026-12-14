@@ -2,7 +2,6 @@
 import mahendraPhoto from '@/assets/about/mahendra.webp';
 import manojPhoto from '@/assets/about/manoj.webp';
 import nagPusuluriPhoto from '@/assets/about/nag-pusuluri.webp';
-import ravichandPhoto from '@/assets/about/ravichand-kavuri.webp';
 import swaroopPhoto from '@/assets/about/swaroop.webp';
 
 export interface LeaderProfileData {
@@ -46,24 +45,6 @@ export const FOUNDER: LeaderProfileData = {
 };
 
 export const TEAM: TeamMemberData[] = [
-  {
-    id: 'ravichand-kavuri',
-    photo: ravichandPhoto,
-    name: 'Ravichand Kavuri',
-    discipline: 'From our product innovation team',
-    role: 'Director – Product Innovation, AscendQE',
-    statement: 'Transforming emerging technology into enterprise-grade product innovation.',
-    intro:
-      'With over 25 years in enterprise application development, program leadership and global delivery, I believe innovation matters when it solves real problems, earns user trust and delivers measurable value.',
-    perspective: [
-      'As Director – Product Innovation, I bring together customer needs, emerging technologies and product strategy to shape solutions that are practical, scalable and built to last.',
-      'Across 25 years, I have led complex programs from start to finish. That work has spanned solution design and database architecture through implementation and client delivery. ',
-      'I have managed onsite and offshore teams, and I have owned planning, scope, risk management and stakeholder communication. ',
-      'I combine Agile methodologies with strong delivery governance to keep projects on schedule, within budget and aligned with business priorities.',
-      'In an era of AI-assisted development, I believe lasting innovation depends on continuous discovery, disciplined experimentation and the responsible adoption of AI.',
-      'My goal is to turn promising ideas into dependable products that create lasting value for the organizations they serve.',
-    ],
-  },
   {
     id: 'naga-swaroop-kothuri',
     photo: swaroopPhoto,
