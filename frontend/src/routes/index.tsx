@@ -3,7 +3,6 @@ import { SiteLayout } from '@/layouts/SiteLayout';
 import { ArticleRedirect } from '@/routes/ArticleRedirect';
 import { AboutPage } from '@/pages/AboutPage';
 import { CookiePolicyPage } from '@/pages/CookiePolicyPage';
-import { ContactPage } from '@/pages/ContactPage';
 import { GccPage } from '@/pages/GccPage';
 import { HomePage } from '@/pages/HomePage';
 import { InsightsPage } from '@/pages/InsightsPage';
@@ -49,7 +48,6 @@ export const routes: RouteObject[] = [
       { path: 'about', element: <AboutPage /> },
       { path: 'standard', element: <StandardPage /> },
       { path: 'start', element: <StartPage /> },
-      { path: 'contact', element: <ContactPage /> },
       // Insights: the article page (TipTap) loads on demand
       { path: 'blogs', element: <InsightsPage /> },
       {
