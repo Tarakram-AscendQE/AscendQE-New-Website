@@ -258,6 +258,7 @@ a.card .more{display:inline-block;margin-top:14px;font-weight:600;color:var(--ac
 .fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .vl-row{padding:12px 0;border-bottom:1px solid var(--line2)}
 .vl-row .h{display:flex;justify-content:space-between;gap:12px;font-size:14px}.vl-row .h .mono{white-space:nowrap;font-size:13px}
+@media (max-width:420px){.vl-row .h{flex-direction:column;gap:4px}.vl-row .h .mono{white-space:normal;overflow-wrap:anywhere}}
 .vl-bar{height:8px;border-radius:4px;background:var(--line2);margin-top:8px}.vl-bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
 .vl-dec{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chain{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));position:relative}
@@ -363,3 +364,8 @@ a.card .more{display:inline-block;margin-top:14px;font-weight:600;color:var(--ac
 .founder-info h2{font-size:clamp(38px,5vw,58px)}
 #prepared-email{display:block;width:100%;min-height:150px;padding:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical;font:14px/1.5 var(--f-mono)}
 @media(max-width:700px){.founder-profile{grid-template-columns:1fr}.founder-photo{max-width:330px}}
+
+
+p {
+  text-align: justify;
+}

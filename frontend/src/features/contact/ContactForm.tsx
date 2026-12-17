@@ -73,11 +73,11 @@ export function ContactForm() {
     setSending(true);
     const trimmed = Object.fromEntries(FIELD_ORDER.map((id) => [id, values[id].trim()])) as Values;
     const result = await sendContactEnquiry({
-      firstName: trimmed.firstName,
-      lastName: trimmed.lastName,
+      name: `${trimmed.firstName} ${trimmed.lastName}`,
       email: trimmed.workEmail,
       company: trimmed.company,
-      scope: trimmed.scope,
+      interest: 'General enquiry',
+      message: trimmed.scope,
     });
     setSending(false);
 
