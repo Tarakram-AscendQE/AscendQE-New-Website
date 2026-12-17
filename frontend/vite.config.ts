@@ -107,20 +107,50 @@ function routeSeoPlugin(): Plugin {
         fs.writeFileSync(routeIndexPath, applyPageSeo(html, page), 'utf8');
       });
     },*/
-    closeBundle() {
-  const outputDirectory = path.resolve(__dirname, 'dist');
+    generateBundle(_options, bundle) {
+      builtAssetUrls.clear();
+      Object.values(bundle).forEach((output) => {
+        if (output.type !== 'asset') return;
+        output.originalFileNames.forEach((original) => {
+          const relative = path.isAbsolute(original) ? path.relative(__dirname, original) : original;
+          builtAssetUrls.set(`/${relative.split(path.sep).join('/')}`, `/${output.fileName}`);
+        });
+      });
+    },
+    // Runs after vite-plugin-react-ssg has written the prerendered pages.
+    closeBundle: {
+      order: 'post',
+      sequential: true,
+      handler() {
+        const outputDirectory = path.resolve(__dirname, 'dist');
 
-  Object.entries(pageSeo).forEach(([route, page]) => {
-    const routeIndexPath =
-      route === '/'
-        ? path.join(outputDirectory, 'index.html')
-        : path.join(outputDirectory, route.slice(1), 'index.html');
+        Object.entries(pageSeo).forEach(([route, page]) => {
+          const routeIndexPath =
+            route === '/'
+              ? path.join(outputDirectory, 'index.html')
+              : path.join(outputDirectory, route.slice(1), 'index.html');
 
-    const html = fs.readFileSync(routeIndexPath, 'utf8');
-    fs.writeFileSync(routeIndexPath, applyPageSeo(html, page), 'utf8');
-  });
-},
+          const html = fs.readFileSync(routeIndexPath, 'utf8');
+          fs.writeFileSync(routeIndexPath, pointAtBuiltAssets(applyPageSeo(html, page), route), 'utf8');
+        });
+      },
+    },
   };
+}
+
+/** Source path of each built asset (`/src/assets/x.webp`) → its URL in dist (`/assets/x-hash.webp`). */
+const builtAssetUrls = new Map<string, string>();
+
+/**
+ * vite-plugin-react-ssg renders pages through a dev server, so imported images come out as their
+ * source paths (/src/assets/…), which don't exist in production. Point them at the built files.
+ */
+function pointAtBuiltAssets(html: string, route: string): string {
+  return html.replace(/\/src\/[^"'\s),]+/g, (sourcePath) => {
+    const builtUrl = builtAssetUrls.get(sourcePath);
+    if (!builtUrl) throw new Error(`Prerendered ${route} references ${sourcePath}, which is not in the build output.`);
+    return builtUrl;
+  });
 }
 
 // https://vitejs.dev/config/
@@ -130,6 +160,10 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, 'src'),
     },
+  },
+  // Emit images from src/assets as files (no base64 inlining), so the prerendered HTML can point at them.
+  build: {
+    assetsInlineLimit: (filePath) => (filePath.includes(`${path.sep}src${path.sep}assets${path.sep}`) ? false : undefined),
   },
   server: {
     port: 3001,
