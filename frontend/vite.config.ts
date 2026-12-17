@@ -3,6 +3,7 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import pageSeo from './src/data/pageSeo.json';
+import reactSsg from 'vite-plugin-react-ssg';
 
 const SITE_ORIGIN = 'https://ascendqe.com';
 
@@ -94,7 +95,7 @@ function routeSeoPlugin(): Plugin {
         });
       });
     },
-    closeBundle() {
+    /*closeBundle() {
       const outputDirectory = path.resolve(__dirname, 'dist');
       const indexPath = path.join(outputDirectory, 'index.html');
       const html = fs.readFileSync(indexPath, 'utf8');
@@ -105,13 +106,26 @@ function routeSeoPlugin(): Plugin {
         fs.mkdirSync(path.dirname(routeIndexPath), { recursive: true });
         fs.writeFileSync(routeIndexPath, applyPageSeo(html, page), 'utf8');
       });
-    },
+    },*/
+    closeBundle() {
+  const outputDirectory = path.resolve(__dirname, 'dist');
+
+  Object.entries(pageSeo).forEach(([route, page]) => {
+    const routeIndexPath =
+      route === '/'
+        ? path.join(outputDirectory, 'index.html')
+        : path.join(outputDirectory, route.slice(1), 'index.html');
+
+    const html = fs.readFileSync(routeIndexPath, 'utf8');
+    fs.writeFileSync(routeIndexPath, applyPageSeo(html, page), 'utf8');
+  });
+},
   };
 }
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), routeSeoPlugin()],
+ plugins: [react(), reactSsg(), routeSeoPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

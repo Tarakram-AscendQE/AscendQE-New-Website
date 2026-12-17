@@ -150,19 +150,19 @@ export function GccContent() {
               </div>
               <div className="stairs-l" aria-hidden="true">
                 <span>
-                  0<span className="nm"> Unproven</span>
+                  0<span className="nm"> <br></br>Unproven</span>
                 </span>
                 <span>
-                  1<span className="nm"> Activity</span>
+                  1<span className="nm"> <br></br>Activity</span>
                 </span>
                 <span>
-                  2<span className="nm"> Coverage</span>
+                  2<span className="nm"> <br></br>  Coverage</span>
                 </span>
                 <span>
-                  3<span className="nm"> Evidence</span>
+                  3<span className="nm"> <br></br>Evidence</span>
                 </span>
                 <span>
-                  4<span className="nm"> Verdict</span>
+                  4<span className="nm"> <br></br>Verdict</span>
                 </span>
                 <span>
                   5<span className="nm"> Continuous</span>

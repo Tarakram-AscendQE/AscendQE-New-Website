@@ -1,8 +1,9 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { Navigate, type RouteObject } from 'react-router-dom';
 import { SiteLayout } from '@/layouts/SiteLayout';
 import { ArticleRedirect } from '@/routes/ArticleRedirect';
 import { AboutPage } from '@/pages/AboutPage';
 import { CookiePolicyPage } from '@/pages/CookiePolicyPage';
+import { ContactPage } from '@/pages/ContactPage';
 import { GccPage } from '@/pages/GccPage';
 import { HomePage } from '@/pages/HomePage';
 import { InsightsPage } from '@/pages/InsightsPage';
@@ -36,7 +37,7 @@ const studioAliasRoutes: RouteObject[] = ['/blogs/login', '/blog/login', '/blog-
   element: <Navigate to="/studio" replace />,
 }));
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <SiteLayout />,
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([
       { path: 'about', element: <AboutPage /> },
       { path: 'standard', element: <StandardPage /> },
       { path: 'start', element: <StartPage /> },
+      { path: 'contact', element: <ContactPage /> },
       // Insights: the article page (TipTap) loads on demand
       { path: 'blogs', element: <InsightsPage /> },
       {
@@ -71,4 +73,5 @@ export const router = createBrowserRouter([
   // Insights studio (own layout, not linked from the site); loads on demand
   { path: '/studio', lazy: async () => ({ Component: (await import('@/pages/StudioPage')).StudioPage }) },
   ...studioAliasRoutes,
-]);
+];
+

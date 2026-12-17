@@ -3,6 +3,7 @@ import mahendraPhoto from '@/assets/about/mahendra.webp';
 import manojPhoto from '@/assets/about/manoj.webp';
 import nagPusuluriPhoto from '@/assets/about/nag-pusuluri.webp';
 import swaroopPhoto from '@/assets/about/swaroop.webp';
+//import intern from '@/assets/about/tungtungsahur.jpg'
 
 export interface LeaderProfileData {
   id: string;
@@ -94,4 +95,17 @@ export const TEAM: TeamMemberData[] = [
       'At AscendQE, I position our AI-powered Quality Engineering solutions at the intersection of enterprise priorities and market opportunity, through targeted GTM initiatives and strategic partnerships. I believe the future of Quality Engineering lies in the convergence of human expertise and AI-driven intelligence.',
     ],
   },
+  /*{
+    id: 'intern',
+    photo: intern,
+    photoAlt: 'Intern of AscendQE',
+    label: 'Main reason behind previous website development changes and wanted to keep his pic private',
+    heading: 'Sigma Skibidi Ohio Rizzler with a positive canthal tilt',
+    paragraphs: [
+      'I focus on Learning and i mew everyday my Aura -99 around people but +999 when iam alone .',
+      'TungTungSahur Big fan bro.',
+    ],
+    name: 'Pavan',
+    role: 'Intern',
+  },*/
 ];
