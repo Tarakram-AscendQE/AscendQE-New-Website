@@ -1,5 +1,5 @@
-// Serves the React build (frontend/dist): page routes (incl. Insights articles), old-URL redirects,
-// static files and 404s.
+// Serves the React build (frontend/dist): prerendered pages, the app shell for articles/studio/404s,
+// old-URL redirects and static files.
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { Router, type Request, type Response } from 'express';
@@ -9,21 +9,35 @@ import { ARTICLE_PREFIXES, ARTICLE_ROUTE, PAGE_ROUTES, REDIRECT_PREFIXES, REDIRE
 export const siteRouter = Router();
 
 const INDEX_PATH = path.join(config.frontendDistDir, 'index.html');
+const APP_SHELL_KEY = 'app-shell';
 const indexHtmlCache = new Map<string, string>();
 
-/** Read the route-specific prerendered page when available, falling back to the app entry point. */
+/**
+ * The build's index.html is the prerendered home page. Pages without prerendered HTML of their own
+ * (articles, the studio, "Page not found") get it with an empty #app, so the browser renders them
+ * instead of hydrating the home page's markup.
+ */
+function emptyAppShell(html: string): string {
+  const start = html.indexOf('<div id="app">');
+  const end = html.lastIndexOf('</body>');
+  if (start === -1 || end < start || html.slice(start, end).includes('<script type="module"')) return html;
+  return `${html.slice(0, start)}<div id="app"></div>\n${html.slice(end)}`;
+}
+
+/** The route's prerendered page when there is one, otherwise the empty app shell. */
 function readIndexHtml(pathname: string): string | null {
   const routeIndexPath =
-    PAGE_ROUTES.has(pathname) && pathname !== '/'
-      ? path.join(config.frontendDistDir, pathname.slice(1), 'index.html')
-      : INDEX_PATH;
-  const htmlPath = fs.existsSync(routeIndexPath) ? routeIndexPath : INDEX_PATH;
-  const cachedHtml = indexHtmlCache.get(htmlPath);
+    pathname === '/' ? INDEX_PATH : path.join(config.frontendDistDir, pathname.slice(1), 'index.html');
+  const prerendered = PAGE_ROUTES.has(pathname) && fs.existsSync(routeIndexPath);
+  const cacheKey = prerendered ? routeIndexPath : APP_SHELL_KEY;
+  const cachedHtml = indexHtmlCache.get(cacheKey);
   if (cachedHtml !== undefined) return cachedHtml;
-  if (!fs.existsSync(htmlPath)) return null;
+  if (!fs.existsSync(INDEX_PATH)) return null;
 
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  indexHtmlCache.set(htmlPath, html);
+  const html = prerendered
+    ? fs.readFileSync(routeIndexPath, 'utf8')
+    : emptyAppShell(fs.readFileSync(INDEX_PATH, 'utf8'));
+  indexHtmlCache.set(cacheKey, html);
   return html;
 }
 

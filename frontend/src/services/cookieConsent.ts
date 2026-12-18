@@ -1,5 +1,6 @@
-// Cookie consent (from the previous AscendQE site): stores the visitor's choice and loads Google Tag Manager
-// only after Analytics or Marketing is allowed. Google Consent Mode signals are sent before any tag loads.
+// Cookie consent (from the previous AscendQE site): stores the visitor's choice and sends it to Google Consent
+// Mode. index.html loads Google Tag Manager with every category denied by default; loadGoogleTagManager() is
+// a fallback for when that snippet is missing.
 
 export const COOKIE_CONSENT_POLICY_VERSION = '1.0';
 /** An "accept" choice is kept for 180 days; a "reject" lasts for this browser session only. */
@@ -157,6 +158,10 @@ function pushGtmConsent(consent: CookieConsentRecord | null): void {
     window.dataLayer?.push(arguments);
   };
 
+  // index.html sends the defaults before GTM loads; this is only a fallback if they are missing.
+  gtmConsentDefaultsSet ||= window.dataLayer.some(
+    (entry) => typeof entry === 'object' && entry !== null && (entry as ArrayLike<unknown>)[1] === 'default'
+  );
   if (!gtmConsentDefaultsSet) {
     window.gtag('consent', 'default', {
       analytics_storage: 'denied',
