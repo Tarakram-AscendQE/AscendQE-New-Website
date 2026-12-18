@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { Navigate, type RouteObject } from 'react-router-dom';
 import { SiteLayout } from '@/layouts/SiteLayout';
 import { ArticleRedirect } from '@/routes/ArticleRedirect';
 import { AboutPage } from '@/pages/AboutPage';
@@ -36,7 +36,7 @@ const studioAliasRoutes: RouteObject[] = ['/blogs/login', '/blog/login', '/blog-
   element: <Navigate to="/studio" replace />,
 }));
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <SiteLayout />,
@@ -71,4 +71,5 @@ export const router = createBrowserRouter([
   // Insights studio (own layout, not linked from the site); loads on demand
   { path: '/studio', lazy: async () => ({ Component: (await import('@/pages/StudioPage')).StudioPage }) },
   ...studioAliasRoutes,
-]);
+];
+

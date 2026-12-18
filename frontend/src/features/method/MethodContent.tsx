@@ -182,7 +182,7 @@ export function MethodContent() {
                     3<span className="nm"> Evidence</span>
                   </span>
                   <span>
-                    4<span className="nm"> Verdict</span>
+                    4<span className="nm"> <br />Verdict</span>
                   </span>
                   <span>
                     5<span className="nm"> Continuous</span>

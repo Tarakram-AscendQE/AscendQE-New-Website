@@ -37,7 +37,11 @@ export function Breadcrumbs({ pageLabel }: { pageLabel: string | null }) {
           ))}
         </ol>
       </div>
-      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      {/* Set as raw HTML: a text child would be entity-escaped when prerendered (invalid JSON, hydration mismatch). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+      />
     </nav>
   );
 }
