@@ -76,6 +76,8 @@ ul,ol{margin:0;padding-left:1.2em}li+li{margin-top:6px}
 .mnav .btn{width:100%;margin-top:28px;font-size:17px;display:flex}
 body.locked{overflow:hidden}
 @media (min-width:1080px){.nav{display:flex}.menu-btn{display:none}.hdr .cta{margin-left:12px}}
+/* Seven nav links: tighter spacing until 1200px so every label stays on one line */
+@media (min-width:1080px) and (max-width:1199px){.nav{gap:0}.nav>a{padding:0 6px}}
 @media (max-width:420px){.hdr .cta{display:none}.menu-btn{margin-left:auto}}
 
 /* bands */

@@ -5,14 +5,20 @@ import { AboutPage } from '@/pages/AboutPage';
 import { CookiePolicyPage } from '@/pages/CookiePolicyPage';
 import { GccPage } from '@/pages/GccPage';
 import { HomePage } from '@/pages/HomePage';
+import { IndustriesPage } from '@/pages/IndustriesPage';
+import { IndustryPage } from '@/pages/IndustryPage';
 import { InsightsPage } from '@/pages/InsightsPage';
 import { MethodPage } from '@/pages/MethodPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { PlatformPage } from '@/pages/PlatformPage';
+import { PlatformsPage } from '@/pages/PlatformsPage';
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { StandardPage } from '@/pages/StandardPage';
 import { StartPage } from '@/pages/StartPage';
 import { TermsOfServicePage } from '@/pages/TermsOfServicePage';
+import { INDUSTRIES } from '@/features/industries/industries-data';
+import { PLATFORMS } from '@/features/platforms/platforms-data';
 
 /** The `.html` file names used by the static version of this site → their React routes. */
 const HTML_ALIASES: Record<string, string> = {
@@ -45,6 +51,11 @@ export const routes: RouteObject[] = [
       { path: 'services', element: <ServicesPage /> },
       { path: 'gcc', element: <GccPage /> },
       { path: 'method', element: <MethodPage /> },
+      // Platforms and Industries: an overview plus one page per platform / industry (eager, so they prerender)
+      { path: 'platforms', element: <PlatformsPage /> },
+      ...PLATFORMS.map(({ slug }) => ({ path: `platforms/${slug}`, element: <PlatformPage slug={slug} /> })),
+      { path: 'industries', element: <IndustriesPage /> },
+      ...INDUSTRIES.map(({ slug }) => ({ path: `industries/${slug}`, element: <IndustryPage slug={slug} /> })),
       { path: 'about', element: <AboutPage /> },
       { path: 'standard', element: <StandardPage /> },
       { path: 'start', element: <StartPage /> },
