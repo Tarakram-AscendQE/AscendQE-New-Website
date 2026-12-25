@@ -76,8 +76,22 @@ ul,ol{margin:0;padding-left:1.2em}li+li{margin-top:6px}
 .mnav .btn{width:100%;margin-top:28px;font-size:17px;display:flex}
 body.locked{overflow:hidden}
 @media (min-width:1080px){.nav{display:flex}.menu-btn{display:none}.hdr .cta{margin-left:12px}}
-/* Seven nav links: tighter spacing until 1200px so every label stays on one line */
-@media (min-width:1080px) and (max-width:1199px){.nav{gap:0}.nav>a{padding:0 6px}}
+/* Desktop nav fits the header's real width, not the viewport's: .wrap's 5vw gutters make the header narrower on wider
+   screens. Labels never wrap; the nav keeps its roomy width (674px = 28px between labels) and shrinks the space between
+   links evenly when the header is tighter. The hover pill is drawn 6px wider than the link, as before. */
+.hdr .wrap{container-type:inline-size}
+@media (min-width:1080px){
+  .nav{gap:0;flex:0 1 674px;justify-content:space-between}
+  .nav>a{padding:0 6px;white-space:nowrap;position:relative;isolation:isolate}
+  .nav>a:hover{background:none}
+  .nav>a::before{content:"";position:absolute;inset:0 -6px;border-radius:8px;z-index:-1}
+  .nav>a:hover::before{background:var(--sunk)}
+  .hdr .cta{flex:none;margin-left:18px}
+}
+/* Too narrow for every label on one line (just above 1080px, or very wide screens): use the menu button instead.
+   While that menu is open (body.locked hides the scrollbar, widening the header) the header stays in menu mode. */
+@container (max-width:979px){.nav{display:none}.menu-btn{display:inline-flex}.hdr .cta{margin-left:auto}}
+body.locked .nav{display:none}body.locked .menu-btn{display:inline-flex}body.locked .hdr .cta{margin-left:auto}
 @media (max-width:420px){.hdr .cta{display:none}.menu-btn{margin-left:auto}}
 
 /* bands */
