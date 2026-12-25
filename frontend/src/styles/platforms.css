@@ -1,0 +1,21 @@
+/* Platforms and Industries pages (from the pack's sections.css). Extends site.css and lean.css; no new colours. */
+.pf-lock{margin-bottom:18px}
+.plogo img{display:block}
+.shot-wrap{margin:0}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#E6E9EF;box-shadow:0 32px 64px -36px rgba(13,27,42,.45)}
+.shot-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot-scroll img{width:100%;height:auto}
+.shot-wrap figcaption{font-size:14px;color:var(--faint);margin-top:12px}
+@media (max-width:760px){.shot-scroll img{width:900px;max-width:none}.shot-wrap figcaption::after{content:" Swipe to see the whole screen."}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font:500 14px var(--f-mono);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.band.ink .chips span{background:transparent;border-color:var(--band-line);color:var(--band-ink)}
+.pcard2 h3{font-size:20px}
+.pcard2 .plogo{margin-top:4px}
+.minilogos{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;align-items:center}
+.card .rq{color:var(--ink);font-size:17px;line-height:1.5}
+.ind-card img{border-radius:10px;border:1px solid var(--line2);width:100%;height:auto}
+.promises{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.promises li{position:relative;padding-left:34px;font-size:18px;line-height:1.5;color:var(--band-ink)}
+.promises li::before{content:"[✓]";position:absolute;left:0;top:0;font:500 14px var(--f-mono);color:var(--band-accent);line-height:1.9}
+@media (min-width:760px){.g2.two{grid-template-columns:repeat(2,minmax(0,1fr))}}

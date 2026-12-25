@@ -19,6 +19,56 @@
     "description": "Discover AscendQE's proof-driven Quality Engineering approach. Automate testing, validate quality, measure outcomes, and accelerate software delivery with AI.",
     "canonicalPath": "/method"
   },
+  "/platforms": {
+    "title": "Platforms · AscendQE",
+    "description": "Five platforms for AI-era quality engineering: Qivvera, Tessora, Assaya, Vigilla and Probata. One standard, one record.",
+    "canonicalPath": "/platforms"
+  },
+  "/platforms/qivvera": {
+    "title": "Qivvera · Independent Change Assurance · AscendQE",
+    "description": "Qivvera: Every change, human or AI-written, assured before it merges.",
+    "canonicalPath": "/platforms/qivvera"
+  },
+  "/platforms/tessora": {
+    "title": "Tessora · Agentic test engineering · AscendQE",
+    "description": "Tessora: Critical journeys covered by agents, regression under 30 minutes.",
+    "canonicalPath": "/platforms/tessora"
+  },
+  "/platforms/assaya": {
+    "title": "Assaya · AI and agent assurance · AscendQE",
+    "description": "Assaya: A signed Ship, Fix or Stop before any AI goes live.",
+    "canonicalPath": "/platforms/assaya"
+  },
+  "/platforms/vigilla": {
+    "title": "Vigilla · Production AI quality · AscendQE",
+    "description": "Vigilla: Live AI systems scored every day, alerts confirmed by people.",
+    "canonicalPath": "/platforms/vigilla"
+  },
+  "/platforms/probata": {
+    "title": "Probata · AI risk, compliance and value evidence · AscendQE",
+    "description": "Probata: Evidence for the auditor and value for the board, per AI system.",
+    "canonicalPath": "/platforms/probata"
+  },
+  "/industries": {
+    "title": "Industries · AscendQE",
+    "description": "AscendQE for financial services and insurance, healthcare and life sciences, and technology and SaaS.",
+    "canonicalPath": "/industries"
+  },
+  "/industries/financial-services": {
+    "title": "Financial services and insurance · AscendQE",
+    "description": "AscendQE for financial services and insurance: Prove the model before the examiner asks.",
+    "canonicalPath": "/industries/financial-services"
+  },
+  "/industries/healthcare": {
+    "title": "Healthcare and life sciences · AscendQE",
+    "description": "AscendQE for healthcare and life sciences: Validation culture, applied to AI.",
+    "canonicalPath": "/industries/healthcare"
+  },
+  "/industries/technology": {
+    "title": "Technology and SaaS · AscendQE",
+    "description": "AscendQE for technology and SaaS: Ship daily. Prove it weekly.",
+    "canonicalPath": "/industries/technology"
+  },
   "/about": {
     "title": "AscendQE | AI-Powered Quality Engineering Company",
     "description": "Discover AscendQE's vision for the future of Quality Engineering. We combine AI-powered automation and engineering expertise to improve software quality and accelerate business growth.",

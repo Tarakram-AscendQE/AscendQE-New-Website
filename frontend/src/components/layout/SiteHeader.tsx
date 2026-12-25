@@ -9,6 +9,8 @@ const MAIN_NAV = [
   { to: '/services', label: 'What we do' },
   { to: '/gcc', label: 'For GCCs' },
   { to: '/method', label: 'How we decide' },
+  { to: '/platforms', label: 'Platforms' },
+  { to: '/industries', label: 'Industries' },
   { to: '/blogs', label: 'Blog' },
   { to: '/about', label: 'About' },
 ];
