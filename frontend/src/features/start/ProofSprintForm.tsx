@@ -57,6 +57,50 @@ function buildDraft(fields: Record<FieldId, string>, edition: string): string {
 export function ProofSprintForm() {
   const noticeRef = useRef<HTMLDivElement>(null);
   const draftRef = useRef<HTMLTextAreaElement>(null);
+    const formRef = useRef<HTMLFormElement>(null);
+
+  // Keep the visitor's draft in this browser and restore it when the page loads.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+
+    const key = 'ascendqe-start-draft';
+
+    try {
+      for (const field of Array.from(form.elements)) {
+        if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) continue;
+
+        const saved = localStorage.getItem(`${key}-${field.name || field.id}`);
+        if (saved === null) continue;
+
+        if (field instanceof HTMLInputElement && field.type === 'radio') {
+          field.checked = field.value === saved;
+        } else {
+          field.value = saved;
+        }
+      }
+    } catch {
+      // Storage is blocked: the form still works, without a saved draft.
+    }
+
+    const save = (event: Event) => {
+      const field = event.target;
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+      try {
+        localStorage.setItem(`${key}-${field.name || field.id}`, field.value);
+      } catch {
+        // Storage is blocked or full: skip saving.
+      }
+    };
+
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+
+    return () => {
+      form.removeEventListener('input', save);
+      form.removeEventListener('change', save);
+    };
+  }, []);
   const [invalid, setInvalid] = useState<Partial<Record<FieldId, boolean>>>({});
   const [prepared, setPrepared] = useState<PreparedEnquiry | null>(null);
   const [copyStatus, setCopyStatus] = useState(COPY_HINT);
@@ -130,7 +174,15 @@ export function ProofSprintForm() {
 
   return (
     <>
-      <form id="bookform" className="form" noValidate hidden={prepared !== null} onSubmit={handleSubmit}>
+      {/*<form id="bookform" className="form" noValidate hidden={prepared !== null} onSubmit={handleSubmit}>*/}
+            <form
+        ref={formRef}
+        id="bookform"
+        className="form"
+        noValidate
+        hidden={prepared !== null}
+        onSubmit={handleSubmit}
+      >
         <fieldset style={{ border: '0', padding: '0', margin: '0' }}>
           <legend style={{ fontWeight: '600', fontSize: '15px', marginBottom: '8px' }}>
             What would you like to start?
@@ -185,7 +237,7 @@ export function ProofSprintForm() {
           <p className="tiny faint mt8">We reply within one business day. No mailing lists.</p>
         </div>
       </form>
-      <div className="notice" hidden={prepared === null} id="booked" tabIndex={-1} ref={noticeRef}>
+      {prepared && <div className="notice" id="booked" tabIndex={-1} ref={noticeRef}>
         <p className="small" style={{ color: 'var(--accent)', fontWeight: '600' }}>
           {prepared?.sent ? 'Enquiry sent' : 'Not sent · copy the message instead'}
         </p>
@@ -215,7 +267,7 @@ export function ProofSprintForm() {
             {copyStatus}
           </p>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

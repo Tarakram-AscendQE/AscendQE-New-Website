@@ -21,7 +21,7 @@
   },
   "/platforms": {
     "title": "Platforms · AscendQE",
-    "description": "Five platforms for AI-era quality engineering: Qivvera, Tessora, Assaya, Vigilla and Probata. One standard, one record.",
+    "description": "Six AscendQE platforms under PS-1, including Provvex for AI adversarial testing and red teaming within Assaya.",
     "canonicalPath": "/platforms"
   },
   "/platforms/qivvera": {
@@ -48,6 +48,11 @@
     "title": "Probata · AI risk, compliance and value evidence · AscendQE",
     "description": "Probata: Evidence for the auditor and value for the board, per AI system.",
     "canonicalPath": "/platforms/probata"
+  },
+  "/platforms/provvex": {
+    "title": "Provvex · AI Adversarial Testing & Red Teaming · AscendQE",
+    "description": "Provvex: Test whether agents respect permissions and business rules under pressure. Part of Assaya.",
+    "canonicalPath": "/platforms/provvex"
   },
   "/industries": {
     "title": "Industries · AscendQE",

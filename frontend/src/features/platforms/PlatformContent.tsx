@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
-import { PlatformLogo } from '@/features/platforms/PlatformLogo';
+import { PlatformHero } from '@/features/platforms/PlatformHero';
 import { PLATFORM_PAGES } from '@/features/platforms/platform-pages';
-import { getPlatform, PLATFORMS, platformPath } from '@/features/platforms/platforms-data';
+import { getPlatform, PLATFORMS } from '@/features/platforms/platforms-data';
+import { RelatedPlatforms } from '@/features/platforms/RelatedPlatforms';
 import { StepsRow } from '@/features/platforms/StepsRow';
 import type { PlatformSlug } from '@/features/platforms/types';
+import { BandSection } from '@/shared/BandSection';
+import { ItemGrid } from '@/shared/ItemGrid';
 import { ProofSprintCta } from '@/shared/ProofSprintCta';
 import { ScreenShot } from '@/shared/ScreenShot';
 
@@ -22,35 +25,18 @@ export function PlatformContent({ slug }: { slug: PlatformSlug }) {
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-          <div style={{ maxWidth: '880px' }}>
-            <div>
-              <div className="pf-lock">
-                <PlatformLogo platform={platform} height={64} variant="lockup" />
-              </div>
-              <p className="eyebrow">
-                {platform.name} · {platform.category}
-              </p>
-              <h1>{page.heading}</h1>
-              <p className="lede">{page.lede}</p>
-              <div className="actions">
-                <Link className="btn" to="/start">
-                  See {platform.name} on one of your systems
-                </Link>
-                <Link className="tlink" to="/platforms">
-                  All five platforms →
-                </Link>
-              </div>
-              <div className="proofrow">
-                {page.promises.map((promise) => (
-                  <span key={promise}>{promise}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlatformHero
+        platform={platform}
+        heading={page.heading}
+        lede={page.lede}
+        buttonLabel={`See ${platform.name} on one of your systems`}
+        link={
+          <Link className="tlink" to="/platforms">
+            All five platforms →
+          </Link>
+        }
+        promises={page.promises}
+      />
 
       <section className="band white tight">
         <div className="wrap">
@@ -62,68 +48,34 @@ export function PlatformContent({ slug }: { slug: PlatformSlug }) {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">The problem</p>
-            <h2>{platform.question}</h2>
-          </div>
-          <div className="g3">
-            {page.pains.map((pain) => (
-              <div key={pain.title} className="rule">
-                <p className="lab">THE PAIN</p>
-                <h3>{pain.title}</h3>
-                <p>{pain.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BandSection eyebrow="The problem" heading={platform.question}>
+        <ItemGrid
+          kind="rule"
+          items={page.pains.map((pain) => ({ lab: 'THE PAIN', title: pain.title, text: pain.text }))}
+        />
+      </BandSection>
 
-      <section className="band white">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">What it does</p>
-            <h2>Everything {platform.name} does, in one place.</h2>
-          </div>
-          <div className="g3">
-            {page.capabilities.map((capability, index) => (
-              <div key={capability.title} className="card">
-                <p className="lab">{String(index + 1).padStart(2, '0')}</p>
-                <h3>{capability.title}</h3>
-                <p>{capability.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BandSection eyebrow="What it does" heading={`Everything ${platform.name} does, in one place.`} tone="white">
+        <ItemGrid
+          items={page.capabilities.map((capability, index) => ({
+            lab: String(index + 1).padStart(2, '0'),
+            title: capability.title,
+            text: capability.text,
+          }))}
+        />
+      </BandSection>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">How it works</p>
-            <h2>From first week to every day.</h2>
-          </div>
-          <StepsRow steps={page.steps} />
-        </div>
-      </section>
+      <BandSection eyebrow="How it works" heading="From first week to every day.">
+        <StepsRow steps={page.steps} />
+      </BandSection>
 
-      <section className="band white">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">What each leader gets</p>
-            <h2>One platform, four answers.</h2>
-          </div>
-          <div className="g4">
-            {page.leaderAnswers.map((answer, index) => (
-              <div key={LEADER_ROLES[index]} className="card">
-                <p className="lab">{LEADER_ROLES[index]}</p>
-                <p className="rq">{answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BandSection eyebrow="What each leader gets" heading="One platform, four answers." tone="white">
+        <ItemGrid
+          className="g4"
+          textClassName="rq"
+          items={page.leaderAnswers.map((answer, index) => ({ lab: LEADER_ROLES[index], text: answer }))}
+        />
+      </BandSection>
 
       <section className="band">
         <div className="wrap">
@@ -178,22 +130,9 @@ export function PlatformContent({ slug }: { slug: PlatformSlug }) {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">Works with the other four</p>
-            <h2>Every result lands in one record.</h2>
-          </div>
-          <div className="g4">
-            {others.map((other) => (
-              <Link key={other.slug} className="card pcard2" to={platformPath(other.slug)}>
-                <PlatformLogo platform={other} height={30} />
-                <p className="mt8">{other.summary}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BandSection eyebrow="Works with the other four" heading="Every result lands in one record.">
+        <RelatedPlatforms platforms={others} className="g4" />
+      </BandSection>
 
       <ProofSprintCta
         heading={`See ${platform.name} on one of your systems.`}

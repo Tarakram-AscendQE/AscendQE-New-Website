@@ -1,5 +1,6 @@
 // AscendQE Lean site server (used by `npm start` on GoDaddy): the API under /api, article images under
 // /uploads/blogs, and the React build for everything else.
+import compression from 'compression';
 import express from 'express';
 import { config, isEmailConfigured } from './config/index.js';
 import { connectDatabase, pool } from './config/database.js';
@@ -10,6 +11,8 @@ import { siteRouter } from './routes/siteRoutes.js';
 
 const app = express();
 app.disable('x-powered-by');
+
+app.use(compression());
 
 app.use((_req, res, next) => {
   res.set({

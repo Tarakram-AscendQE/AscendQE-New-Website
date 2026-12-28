@@ -12,6 +12,7 @@ export const PAGE_ROUTES = new Set([
   '/platforms/assaya',
   '/platforms/vigilla',
   '/platforms/probata',
+  '/platforms/provvex',
   '/industries',
   '/industries/financial-services',
   '/industries/healthcare',

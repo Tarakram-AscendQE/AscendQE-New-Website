@@ -12,6 +12,7 @@ import { MethodPage } from '@/pages/MethodPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlatformPage } from '@/pages/PlatformPage';
 import { PlatformsPage } from '@/pages/PlatformsPage';
+import { ProvvexPage } from '@/pages/ProvvexPage';
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { StandardPage } from '@/pages/StandardPage';
@@ -54,6 +55,7 @@ export const routes: RouteObject[] = [
       // Platforms and Industries: an overview plus one page per platform / industry (eager, so they prerender)
       { path: 'platforms', element: <PlatformsPage /> },
       ...PLATFORMS.map(({ slug }) => ({ path: `platforms/${slug}`, element: <PlatformPage slug={slug} /> })),
+      { path: 'platforms/provvex', element: <ProvvexPage /> },
       { path: 'industries', element: <IndustriesPage /> },
       ...INDUSTRIES.map(({ slug }) => ({ path: `industries/${slug}`, element: <IndustryPage slug={slug} /> })),
       { path: 'about', element: <AboutPage /> },
