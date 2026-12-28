@@ -382,6 +382,16 @@ a.card .more{display:inline-block;margin-top:14px;font-weight:600;color:var(--ac
 @media(max-width:700px){.founder-profile{grid-template-columns:1fr}.founder-photo{max-width:330px}}
 
 
+/*p {
+  text-align: justify;
+}*/
+
 p {
   text-align: justify;
+  text-justify: inter-character;
+  letter-spacing: -0.03em;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
 }
+

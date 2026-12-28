@@ -83,7 +83,9 @@ siteRouter.use((req, res, next) => {
 
   // Trailing slash → canonical form (except the home page).
   if (pathname.length > 1 && pathname.endsWith('/')) {
-    res.redirect(301, pathname.replace(/\/+$/, '') + querySuffix(req));
+    // One leading slash only: browsers read a Location of `//host` or `/\host` as another website.
+    const canonicalPath = pathname.replace(/\/+$/, '').replace(/^[/\\]+/, '/') || '/';
+    res.redirect(301, canonicalPath + querySuffix(req));
     return;
   }
 
