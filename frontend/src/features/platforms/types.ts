@@ -1,13 +1,16 @@
 import type { TitledText } from '@/types/content';
 
+/** The five platforms that share the platform page template. */
 export type PlatformSlug = 'qivvera' | 'tessora' | 'assaya' | 'vigilla' | 'probata';
+/** Everything on the Platforms page: the five platforms plus Provvex, which runs inside Assaya. */
+export type ProductSlug = PlatformSlug | 'provvex';
 
-/** A platform as shown on the overview, in the cross-links and in the industry tables. */
-export interface PlatformSummary {
-  slug: PlatformSlug;
+/** A product as shown on the overview, in the leader questions and in the breadcrumbs. */
+export interface ProductSummary {
+  slug: ProductSlug;
   name: string;
-  /** Where it works, e.g. "Code". */
-  area: string;
+  /** Where it works on the line from code to production, e.g. "Code". */
+  area?: string;
   /** What it is, e.g. "Independent Change Assurance". */
   category: string;
   /** The leader's question it answers; also the "The problem" heading on its page. */
@@ -17,6 +20,14 @@ export interface PlatformSummary {
   logo: string;
   /** Full lockup with "by AscendQE", for the page hero. */
   lockup: string;
+  /** Lists draw this logo at this share of the others' height (a solid icon reads larger than the bracket ones). */
+  logoScale?: number;
+}
+
+/** One of the five platforms: also in the cross-links and the industry tables. */
+export interface PlatformSummary extends ProductSummary {
+  slug: PlatformSlug;
+  area: string;
 }
 
 export interface PlatformStep extends TitledText {

@@ -1,40 +1,50 @@
 import { Link } from 'react-router-dom';
-import systemImage from '@/assets/platforms/platform-system.webp';
+import systemImage from '@/assets/platforms/six-platforms.webp';
 import { PlatformLogo } from '@/features/platforms/PlatformLogo';
-import { getPlatform, PLATFORMS, platformPath } from '@/features/platforms/platforms-data';
+import { getProduct, platformPath, PRODUCTS } from '@/features/platforms/platforms-data';
 import { StepsRow } from '@/features/platforms/StepsRow';
-import type { PlatformSlug, PlatformStep } from '@/features/platforms/types';
+import type { PlatformStep, ProductSlug } from '@/features/platforms/types';
+import { BandSection } from '@/shared/BandSection';
+import { ItemGrid, type GridItem } from '@/shared/ItemGrid';
 import { ProofSprintCta } from '@/shared/ProofSprintCta';
-import { ScreenShot } from '@/shared/ScreenShot';
-import type { TitledText } from '@/types/content';
 
-const LEADER_QUESTIONS: Array<{ role: string; question: string; platforms: PlatformSlug[] }> = [
+/** Card text on this page where it differs from the product's usual one-line summary. */
+const CARD_SUMMARIES: Partial<Record<ProductSlug, string>> = {
+  assaya: 'Assaya combines behavioural evaluations with Provvex findings for a signed Ship, Fix or Stop decision.',
+};
+
+const LEADER_QUESTIONS: Array<{ role: string; question: string; products: ProductSlug[] }> = [
   {
     role: 'CIO',
     question: '"Can I defend this release, and this AI, to the board and the regulator?"',
-    platforms: ['qivvera', 'assaya', 'probata'],
+    products: ['qivvera', 'assaya', 'probata', 'provvex'],
   },
   {
     role: 'CTO',
     question: '"Can we keep shipping at AI speed without paying for it in incidents?"',
-    platforms: ['qivvera', 'tessora', 'vigilla'],
+    products: ['qivvera', 'tessora', 'vigilla', 'provvex'],
+  },
+  {
+    role: 'CISO',
+    question: '"Can an agent expose sensitive data or act beyond its permissions?"',
+    products: ['assaya', 'provvex', 'probata'],
   },
   {
     role: 'HEAD OF AI',
     question: '"Is this agent ready, and is it still behaving after launch?"',
-    platforms: ['assaya', 'vigilla', 'probata'],
+    products: ['assaya', 'vigilla', 'probata', 'provvex'],
   },
   {
     role: 'HEAD OF QUALITY ENGINEERING',
     question: '"How do we test what AI builds, and what AI is?"',
-    platforms: ['tessora', 'qivvera', 'assaya'],
+    products: ['tessora', 'qivvera', 'assaya'],
   },
 ];
 
-const DIFFERENCES: TitledText[] = [
+const DIFFERENCES: GridItem[] = [
   {
     title: 'Independent by design',
-    text: 'The person who signs a decision never did the testing, including our own work.',
+    text: 'An independent reviewer weighs the evidence, including adversarial findings from Provvex. The reviewer who signs the decision did not run the tests.',
   },
   {
     title: 'Agents do the volume',
@@ -50,7 +60,7 @@ const DIFFERENCES: TitledText[] = [
   },
 ];
 
-const DEPLOYMENT: TitledText[] = [
+const DEPLOYMENT: GridItem[] = [
   {
     title: 'Operated by AscendQE',
     text: 'We run the platforms and the people behind them. You get the decisions, the evidence and the assets.',
@@ -80,7 +90,7 @@ const START_STEPS: PlatformStep[] = [
   {
     when: '10–15 working days',
     title: 'Proof Sprint',
-    text: 'One system, one signed decision, at a fixed price. Late? Free.',
+    text: 'For an AI agent, agree on a business rule, test it under pressure with Provvex and receive the evidence with Assaya’s signed decision. Fixed price. Late? Free.',
   },
   {
     when: 'From month two',
@@ -94,7 +104,7 @@ const START_STEPS: PlatformStep[] = [
   },
 ];
 
-/** The Platforms overview: the five platforms, who each one is for, and how to start. */
+/** The Platforms overview: the six products, who each one is for, and how to start. */
 export function PlatformsContent() {
   return (
     <>
@@ -103,17 +113,17 @@ export function PlatformsContent() {
           <div style={{ maxWidth: '880px' }}>
             <div>
               <p className="eyebrow">The AscendQE Proof Platform</p>
-              <h1>Five platforms. One standard. One record.</h1>
+              <h1>Six platforms. One standard. One record.</h1>
               <p className="lede">
-                AI changed how software is built and what software does. Our five platforms prove both: every change
-                before it merges, every critical journey, every AI system before launch and every day after it, and one
-                record of the evidence for your auditors and your board.
+                Check every code change, test critical journeys and assess AI before and after launch. Within Assaya,
+                Provvex puts AI agents through adversarial testing and red teaming. Probata keeps the evidence behind
+                each decision.
               </p>
               <div className="actions">
                 <Link className="btn" to="/start">
                   Start a Proof Sprint
                 </Link>
-                <a className="tlink" href="#five">
+                <a className="tlink" href="#six">
                   Find your platform →
                 </a>
               </div>
@@ -129,114 +139,77 @@ export function PlatformsContent() {
 
       <section className="band white tight">
         <div className="wrap">
-          <ScreenShot
-            src={systemImage}
-            alt="The AscendQE Proof Platform: Qivvera for code, Tessora for journeys, Assaya for AI behaviour and Vigilla for production, all feeding Probata, the record, under one standard, PS-1."
-            caption="Four platforms along the line from code to production, and one record underneath them all."
-          />
+          <figure className="pdiagram">
+            <a href={systemImage} target="_blank" rel="noopener" title="View full-size diagram">
+              <img
+                src={systemImage}
+                width={2048}
+                height={1235}
+                alt="AscendQE’s six platforms under PS-1. Provvex provides AI adversarial testing and red teaming within Assaya. Qivvera, Tessora, Assaya and Vigilla feed evidence into Probata."
+              />
+            </a>
+          </figure>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">The five platforms</p>
-            <h2>Each one answers a question a leader already asks.</h2>
-          </div>
-          <div className="g3" id="five">
-            {PLATFORMS.map((platform) => (
-              <Link key={platform.slug} className="card pcard2" to={platformPath(platform.slug)}>
-                <p className="lab">{`${platform.area} · ${platform.category}`.toUpperCase()}</p>
-                <PlatformLogo platform={platform} height={40} />
-                <h3 className="mt16">{platform.question}</h3>
-                <p>{platform.summary}</p>
-                <span className="more">Explore {platform.name} →</span>
-              </Link>
-            ))}
-          </div>
+      <BandSection eyebrow="The six platforms" heading="Each one answers a question a leader already asks.">
+        <div className="g3 pgrid" id="six">
+          {PRODUCTS.map((product) => (
+            <Link key={product.slug} className="card pcard2" to={platformPath(product.slug)}>
+              <p className="lab">{[product.area, product.category].filter(Boolean).join(' · ').toUpperCase()}</p>
+              <PlatformLogo platform={product} height={40} />
+              <h3 className="mt16">{product.question}</h3>
+              <p>{CARD_SUMMARIES[product.slug] ?? product.summary}</p>
+              <span className="more">Explore {product.name} →</span>
+            </Link>
+          ))}
         </div>
-      </section>
+      </BandSection>
 
-      <section className="band white">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">Built for the people who sign off</p>
-            <h2>Start from your question.</h2>
-          </div>
-          <div className="g2 two">
-            {LEADER_QUESTIONS.map((leader) => (
-              <div key={leader.role} className="card">
-                <p className="lab">{leader.role}</p>
-                <h3>{leader.question}</h3>
-                <div className="minilogos">
-                  {leader.platforms.map((slug) => (
-                    <PlatformLogo key={slug} platform={getPlatform(slug)} height={26} />
-                  ))}
-                </div>
+      <BandSection eyebrow="Built for the people who sign off" heading="Start from your question." tone="white">
+        <div className="g2 two leaders">
+          {LEADER_QUESTIONS.map((leader) => (
+            <div key={leader.role} className="card">
+              <p className="lab">{leader.role}</p>
+              <h3>{leader.question}</h3>
+              <div className="minilogos">
+                {leader.products.map((slug) => (
+                  <PlatformLogo key={slug} platform={getProduct(slug)} height={24} />
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">What makes it different</p>
-            <h2>Proof, not activity.</h2>
-          </div>
-          <div className="g4">
-            {DIFFERENCES.map((item) => (
-              <div key={item.title} className="rule">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band ink">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">Run it your way</p>
-            <h2>Your environment, your data, your assets.</h2>
-            <p className="lede">
-              Every platform runs the way your risk and security teams need, and everything we produce stays yours.
-            </p>
-          </div>
-          <div className="g3">
-            {DEPLOYMENT.map((item) => (
-              <div key={item.title} className="rule">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt32">
-            <div className="chips">
-              {SECURITY.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
             </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </BandSection>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">How to start</p>
-            <h2>One system first. Then grow by result.</h2>
+      <BandSection eyebrow="What makes it different" heading="Proof, not activity.">
+        <ItemGrid kind="rule" className="g4" items={DIFFERENCES} />
+      </BandSection>
+
+      <BandSection
+        eyebrow="Run it your way"
+        heading="Your environment, your data, your assets."
+        lede="Every platform runs the way your risk and security teams need, and everything we produce stays yours."
+        tone="ink"
+      >
+        <ItemGrid kind="rule" items={DEPLOYMENT} />
+        <div className="mt32">
+          <div className="chips">
+            {SECURITY.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
-          <StepsRow steps={START_STEPS} />
         </div>
-      </section>
+      </BandSection>
+
+      <BandSection eyebrow="How to start" heading="One system first. Then grow by result.">
+        <StepsRow steps={START_STEPS} />
+      </BandSection>
 
       <ProofSprintCta
         heading="See the platforms on one of your systems."
-        text="Pick a release, a product or an AI system. Within 15 working days you have a signed decision, and you will have seen every platform at work."
-        link={{ to: '#five', label: 'See all five platforms →' }}
+        text="Choose a release, product or AI system. For an AI proof sprint, see how Provvex findings support a signed decision within 15 working days."
+        link={{ to: '#six', label: 'See all six platforms →' }}
       />
     </>
   );

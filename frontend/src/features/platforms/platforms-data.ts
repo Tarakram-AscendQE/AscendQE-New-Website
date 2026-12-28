@@ -1,15 +1,16 @@
-// The five AscendQE platforms: names, logos and one-line summaries shared by every page that lists them.
+// The five AscendQE platforms and Provvex: names, logos and one-line summaries shared by every page that lists them.
 import assayaLogo from '@/assets/platforms/assaya-lockup-plain.svg';
 import assayaLockup from '@/assets/platforms/assaya-lockup.svg';
 import probataLogo from '@/assets/platforms/probata-lockup-plain.svg';
 import probataLockup from '@/assets/platforms/probata-lockup.svg';
+import provvexLogo from '@/assets/platforms/provvex-logo.webp';
 import qivveraLogo from '@/assets/platforms/qivvera-lockup-plain.svg';
 import qivveraLockup from '@/assets/platforms/qivvera-lockup.svg';
 import tessoraLogo from '@/assets/platforms/tessora-lockup-plain.svg';
 import tessoraLockup from '@/assets/platforms/tessora-lockup.svg';
 import vigillaLogo from '@/assets/platforms/vigilla-lockup-plain.svg';
 import vigillaLockup from '@/assets/platforms/vigilla-lockup.svg';
-import type { PlatformSlug, PlatformSummary } from '@/features/platforms/types';
+import type { PlatformSlug, PlatformSummary, ProductSlug, ProductSummary } from '@/features/platforms/types';
 
 export const PLATFORMS: PlatformSummary[] = [
   {
@@ -64,10 +65,31 @@ export const PLATFORMS: PlatformSummary[] = [
   },
 ];
 
-export const platformPath = (slug: PlatformSlug) => `/platforms/${slug}`;
+/** AI adversarial testing and red teaming: part of Assaya, with its own page (not the platform template). */
+export const PROVVEX: ProductSummary = {
+  slug: 'provvex',
+  name: 'Provvex',
+  category: 'AI adversarial testing & red teaming',
+  question: 'What happens when someone tries to make your AI fail?',
+  summary: 'Test whether agents respect permissions and business rules under pressure. Part of Assaya.',
+  logo: provvexLogo,
+  lockup: provvexLogo,
+  logoScale: 0.85,
+};
+
+/** The six products, in Platforms-page order: Provvex opens the second row, right after Assaya. */
+export const PRODUCTS: ProductSummary[] = [...PLATFORMS.slice(0, 3), PROVVEX, ...PLATFORMS.slice(3)];
+
+export const platformPath = (slug: ProductSlug) => `/platforms/${slug}`;
 
 export function getPlatform(slug: PlatformSlug): PlatformSummary {
   const platform = PLATFORMS.find((item) => item.slug === slug);
   if (!platform) throw new Error(`Unknown platform: ${slug}`);
   return platform;
+}
+
+export function getProduct(slug: ProductSlug): ProductSummary {
+  const product = PRODUCTS.find((item) => item.slug === slug);
+  if (!product) throw new Error(`Unknown product: ${slug}`);
+  return product;
 }

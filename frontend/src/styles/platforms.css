@@ -19,3 +19,38 @@
 .promises li{position:relative;padding-left:34px;font-size:18px;line-height:1.5;color:var(--band-ink)}
 .promises li::before{content:"[✓]";position:absolute;left:0;top:0;font:500 14px var(--f-mono);color:var(--band-accent);line-height:1.9}
 @media (min-width:760px){.g2.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Platforms overview (six platforms): full-size diagram link, six product cards, five leader questions */
+.pdiagram{margin:0}
+.pdiagram img{display:block;width:100%;height:auto}
+.g3.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pgrid .pcard2{display:flex;flex-direction:column;align-items:start}
+.pgrid p,.leaders h3{text-align:left}
+.pgrid .lab{min-height:38px}
+.pgrid .pcard2 .more{margin-top:auto;padding-top:20px}
+.leaders .card:last-child{grid-column:1/-1}
+@media (max-width:960px){.g3.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:650px){.g3.pgrid{grid-template-columns:1fr}.pgrid .lab{min-height:0}}
+
+/* Provvex page: left-aligned text in the hero and the sections after it (siblings, so .crumbbar + .hero still applies),
+   the illustrative Command Center demo, and five portfolio cards in a row */
+.pv-hero .lede,.pv-hero~section :is(.card p,.rule p,.step p,.lede){text-align:left}
+.pv-hero .lede a{font-weight:600}
+.pv-demo{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 16px 45px rgba(22,44,87,.06)}
+.pv-demo small{display:block;font:500 13.5px var(--f-mono)}
+.pv-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 3%;background:var(--band);color:var(--band-ink)}
+.pv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:28px 3%}
+.pv-metrics b{display:block;margin-top:8px;font:600 32px var(--f-head)}
+.pv-metrics em{font:16px var(--f-body)}
+.pv-metrics .pv-alert{color:var(--stop)}
+.pv-findings{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;padding:28px 3%;border-top:1px solid var(--line)}
+.pv-list small{margin-bottom:14px}
+.pv-list button{width:100%;padding:14px;border:0;border-radius:7px;background:var(--surface);color:var(--ink);font:500 15px var(--f-body);text-align:left;cursor:pointer}
+.pv-list button[aria-pressed=true],.pv-list button:hover{background:var(--tint);color:var(--accent)}
+.pv-detail{padding:24px;border-radius:12px;background:color-mix(in srgb,var(--tint) 50%,var(--surface))}
+.pv-detail small{color:var(--accent)}
+.pv-detail h3,.pv-detail p{margin:10px 0;text-align:left}
+.pv-detail strong,.pv-hint{font-size:14px}
+.pv-hint{margin-top:18px;text-align:center}
+.g3.related{grid-template-columns:repeat(auto-fit,minmax(min(100%,193px),1fr))}
+@media (max-width:740px){.pv-bar{font-size:14px}.pv-metrics{grid-template-columns:1fr 1fr}.pv-metrics small{min-height:32px}.pv-metrics b{font-size:24px}.pv-findings{grid-template-columns:1fr}}
